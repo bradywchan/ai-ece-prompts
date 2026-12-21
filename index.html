@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作坊提示語卡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&family=Noto+Sans+HK:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf5,#14163f);--card:light-dark(#ffffff,#1f2260);--ink:light-dark(#211f33,#f3f3fc);--soft:light-dark(#4a4863,#c3c5ee);
+--brand:light-dark(#2d3091,#ffffff);--band:#2d3091;--tan:#f58220;--tan-ink:light-dark(#b85600,#ffb877);--mark:light-dark(#feeedd,#5a3a14);
+--line:light-dark(#e6e5ee,#3a3fae);--chip:light-dark(#e6e7f8,#2d3091)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito','Noto Sans HK',system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px max(5vw,16px) 22px}
+header .in,main,nav .in{max-width:760px;margin:0 auto}
+h1{font:600 clamp(30px,7vw,44px)/1.1 'Fredoka','Noto Sans HK',sans-serif;margin:0 0 12px}
+.how{margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:700;color:#e6e7f8}
+.how b{color:#fff;background:var(--tan);border-radius:999px;padding:0 10px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+nav .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav button{flex:none;font:800 16px/1 'Nunito','Noto Sans HK',sans-serif;color:var(--brand);background:var(--chip);border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+main{padding:8px max(5vw,16px) 64px}
+section{padding-top:28px}
+h2{font:600 clamp(24px,5.5vw,32px)/1.15 'Fredoka','Noto Sans HK',sans-serif;color:var(--brand);margin:0 0 4px}
+.sub{margin:0 0 12px;color:var(--soft)}
+.p{background:var(--card);border-radius:20px;box-shadow:0 10px 28px rgba(45,48,145,.12);padding:16px 16px 14px;margin:0 0 14px}
+.p h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--tan-ink)}
+.p pre{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 'Noto Sans HK','Nunito',sans-serif;color:var(--ink);user-select:all;-webkit-user-select:all}
+mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}
+.cp{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--tan);color:#fff;font:800 18px/1 'Nunito','Noto Sans HK',sans-serif;cursor:pointer}
+.cp.ok{background:#468030}
+.cp:focus-visible,nav button:focus-visible{outline:3px solid #12a5e5;outline-offset:2px}
+.tip{margin:8px 0 0;font-size:15px;color:var(--soft)}
+footer{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>工作坊提示語卡</h1>
+<p class="how"><span><b>1</b> 按「複製」</span><span><b>2</b> 貼到 Gemini</span><span><b>3</b> 把【 】換成你班的情況</span></p>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+<main id="list"></main>
+<footer>只寫班級、年齡和兒童做過的事；不寫校名、兒童姓名，不上載相片。AI 可以替你製作，卻不能替你判斷。</footer>
+<script>
+{
+const T=[
+{id:'lab',name:'即場實驗',sub:'同一個對話，先問第一次，再問第二次，比較兩個答案。',ps:[
+['第一次','為甚麼秋天的葉會變黃？請解釋給K2幼兒聽。'],
+['第二次（同一個對話）','我是香港幼稚園低班老師。我班兒童上星期在公園拾過落葉，有兒童問：「葉仔係咪老咗？」他們聽得明「老」、「凍」、「瞓覺」，未聽過「葉綠素」。請用不多於三句、兒童聽得明的說話解釋，再給我一條可以反問兒童的問題。']]},
+{id:'t1',name:'任務一',sub:'主題網＋活動點子',ps:[
+['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：我班兒童3至4歲。冬天主題中，他們替小熊玩偶穿保暖衣物時，發現小熊的腳也會凍，提議替牠穿襪子。\n任務：請以「襪子」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官（看、摸、聞），每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
+['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：我班兒童【年齡】歲。在【主題】中，他們【做了甚麼／說了甚麼】。\n任務：請以「【中心詞】」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官，每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
+['追問','以上哪些是你對兒童興趣的猜測？請標出來。']]},
+{id:'t2',name:'任務二',sub:'開放式提問',ps:[
+['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們把家中的襪子帶回校，看過、摸過，發現每個人的襪子都不同，又在老師的襪子上發現了一個破洞。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用看、摸、比較來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
+['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們已經【看過／做過／說過甚麼】。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用【看、摸、比較……】來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
+['追問','哪幾條對3歲兒童太難或太長？哪幾條其實只有一個答案？請改寫成廣東話口語。']]},
+{id:'t3',name:'任務三',sub:'原創小故事',ps:[
+['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們在老師的襪子上發現一個破洞，有兒童說「爛咗就要掉咗佢」，也有兒童說「唔好掉呀」。\n任務：請寫一個原創短故事《穿了洞的襪子》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式讓兒童跟着說；結局留白，不說教，不替兒童決定襪子的去向；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
+['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們【遇到甚麼情境】，有兒童說「【兒童的原話】」。\n任務：請寫一個原創短故事《【故事名稱】》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式；結局留白，不說教；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
+['追問','請改成廣東話口語，並指出哪些詞語對3歲兒童太難。']]},
+{id:'skill',name:'CoolPlay SKILL',sub:'先開新對話，輸入 @ 選 coolplay 技能，再貼上這句。',ps:[
+['召喚句','我想設計一個關於【主題】的探索活動']]},
+{id:'t4',name:'任務四',sub:'活動計劃＋家長通訊（開新對話，不用 SKILL）',ps:[
+['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童看過用舊襪子吹泡泡的影片後說：「我們也想要一起製作！」他們又發現洗手液會有泡泡。\n任務：請草擬小組活動計劃「舊襪子吹泡泡」。\n限制：每組5人，約20分鐘，在課室進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
+['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【看過／做過甚麼】之後說：「【兒童的原話】」。\n任務：請草擬小組活動計劃「【活動名稱】」。\n限制：每組【人數】人，約【分鐘】分鐘，在【地點】進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
+['追問一','全班分3組、每組5人，請重新計算物資數量。如果有兒童皮膚敏感，或不小心把泡泡水吸入口，應怎樣預防和處理？'],
+['追問二','請寫一則家長通訊，約120字，語氣親切。請家長在【日期】前讓兒童帶一隻乾淨的舊襪子和一個小膠樽回校，並用一兩句說明活動目的。不要寫校名和兒童姓名。']]},
+{id:'t5',name:'任務五',sub:'整理兒童說話（已貼上匿名說話樣本，培訓用）',ps:[
+['提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：以下是兒童在小組討論時的說話，已經匿名（幼兒A至D）。\n任務：請幫我整理成學習觀察記錄的素材。\n限制：原句必須一字不改，保留廣東話；不要解釋兒童的意思，不要加入兒童沒有說過的內容。\n格式：（1）表格：說話者、原句、類別（觀察／疑問／猜想／提議）（2）另外列出所有疑問和猜想。\n\n老師：你哋睇吓老師呢隻襪，有咩唔同？\n幼兒A：有個窿呀！我見到老師隻手指！\n幼兒B：我隻襪都有窿㗎，喺腳趾嗰度。\n幼兒C：爛咗就要掉咗佢。\n幼兒A：唔好掉呀，可以畀媽媽補返好。\n幼兒B：點解襪會穿窿嘅？\n幼兒C：因為腳趾甲好尖，拮穿咗。\n幼兒D：我覺得係着得太耐，老咗。\n老師：咁爛咗嘅襪仲可以做咩？\n幼兒D：可以畀公仔着。\n幼兒A：可以套落手度做手偶。\n幼兒B：呢隻襪好臭呀，要洗。\n幼兒C：用洗衣機洗。\n幼兒D：可唔可以用洗手液洗？有泡泡㗎。\n幼兒B：洗完會唔會縮細咗？'],
+['追問','請再檢查：有沒有任何一句和原文不同？哪幾句的分類你不肯定？']]},
+{id:'t6',name:'任務六',sub:'學習歷程摘要：先親手寫三行（我看到／我聽到／兒童之後），再貼上。',ps:[
+['提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：以下是我親手寫的全班觀察重點。\n任務：請排版成一段全班主題學習歷程摘要，另加「兒童學會了……」列表。\n限制：只可使用我提供的內容，不要加入我沒有寫的活動、說話或學習成果；資料不足就向我提問。\n格式：摘要約150字，書面語；列表3點。\n【貼上三行觀察重點】'],
+['追問','請列出哪些句子不是來自我的觀察，而是你自行加入或推斷的。']]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hi=s=>esc(s).replace(/【[^】]*】/g,m=>`<mark>${m}</mark>`);
+document.getElementById('nav').innerHTML=T.map(t=>`<button type="button" data-go="${t.id}">${esc(t.name)}</button>`).join('');
+document.getElementById('list').innerHTML=T.map(t=>`<section id="${t.id}"><h2>${esc(t.name)}</h2><p class="sub">${esc(t.sub)}</p>${t.ps.map(([h,x],i)=>`<div class="p"><h3>${esc(h)}</h3><pre id="${t.id}-${i}">${hi(x)}</pre><button type="button" class="cp" data-k="${t.id}-${i}">複製</button></div>`).join('')}</section>`).join('');
+const text={};T.forEach(t=>t.ps.forEach(([h,x],i)=>text[`${t.id}-${i}`]=x));
+async function copy(s){
+  try{await navigator.clipboard.writeText(s);return true}catch(e){}
+  const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+  ta.remove();return ok;
+}
+document.addEventListener('click',async e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){document.getElementById(g.dataset.go).scrollIntoView();return}
+  const b=e.target.closest('.cp');if(!b)return;
+  const k=b.dataset.k;
+  if(await copy(text[k])){
+    document.querySelectorAll('.cp.ok').forEach(x=>{x.classList.remove('ok');x.textContent='複製'});
+    b.classList.add('ok');b.textContent='已複製，去 Gemini 貼上';
+  }else{
+    const r=document.createRange();r.selectNodeContents(document.getElementById(k));
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+    b.textContent='已選取文字，請長按「拷貝」';
+  }
+});
+}
+</script>
+</body>
+</html>
