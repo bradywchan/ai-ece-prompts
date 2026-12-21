@@ -3,108 +3,548 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>工作坊提示語卡</title>
+<title>工作坊互動工作紙</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@400;700;800&family=Noto+Sans+HK:wght@400;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fbfaf5,#14163f);--card:light-dark(#ffffff,#1f2260);--ink:light-dark(#211f33,#f3f3fc);--soft:light-dark(#4a4863,#c3c5ee);
 --brand:light-dark(#2d3091,#ffffff);--band:#2d3091;--tan:#f58220;--tan-ink:light-dark(#b85600,#ffb877);--mark:light-dark(#feeedd,#5a3a14);
---line:light-dark(#e6e5ee,#3a3fae);--chip:light-dark(#e6e7f8,#2d3091)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--line:light-dark(#e6e5ee,#3a3fae);--chip:light-dark(#e6e7f8,#2d3091);--field:light-dark(#fbfbfe,#181a4f);
+--judge:light-dark(#2d3091,#aab0ff);--judge-bg:light-dark(#e6e7f8,#2a2e7a);--make-bg:light-dark(#fff1e3,#4a3215);--ok:#468030;--jsel:light-dark(#2d3091,#7b80ff);--bad:light-dark(#c0392b,#ff8a7a)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Nunito','Noto Sans HK',system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;padding:28px max(5vw,16px) 22px}
+header{background:var(--band);color:#fff;padding:14px max(5vw,16px) 12px}
 header .in,main,nav .in{max-width:760px;margin:0 auto}
-h1{font:600 clamp(30px,7vw,44px)/1.1 'Fredoka','Noto Sans HK',sans-serif;margin:0 0 12px}
-.how{margin:0;display:flex;flex-wrap:wrap;gap:6px 10px;font-weight:700;color:#e6e7f8}
-.how b{color:#fff;background:var(--tan);border-radius:999px;padding:0 10px}
+header p{margin:0}
+.ttl{font-size:14px;color:#e6e7f8;font-weight:700}
+.core{font:600 clamp(20px,5vw,26px)/1.25 'Fredoka','Noto Sans HK',sans-serif}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
 nav .in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-nav button{flex:none;font:800 16px/1 'Nunito','Noto Sans HK',sans-serif;color:var(--brand);background:var(--chip);border:0;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
-main{padding:8px max(5vw,16px) 64px}
-section{padding-top:28px}
-h2{font:600 clamp(24px,5.5vw,32px)/1.15 'Fredoka','Noto Sans HK',sans-serif;color:var(--brand);margin:0 0 4px}
-.sub{margin:0 0 12px;color:var(--soft)}
+nav a{flex:none;display:flex;align-items:center;gap:6px;font:800 16px/1 'Nunito','Noto Sans HK',sans-serif;color:var(--brand);background:var(--chip);border-radius:999px;padding:0 16px;min-height:44px;text-decoration:none}
+nav a[aria-current=page]{background:var(--tan);color:#fff}
+nav a.done::after{content:'✓';font-size:13px;color:var(--ok)}
+nav a[aria-current=page].done::after{color:#fff}
+main{padding:8px max(5vw,16px) 40px}
+section{padding-top:20px}
+section:not(.on){display:none}
+h2{font:600 clamp(26px,6vw,34px)/1.15 'Fredoka','Noto Sans HK',sans-serif;color:var(--brand);margin:0 0 4px}
+h3{margin:0 0 8px;font-size:17px;font-weight:800}
+.sub{margin:0 0 14px;color:var(--soft)}
 .p{background:var(--card);border-radius:20px;box-shadow:0 10px 28px rgba(45,48,145,.12);padding:16px 16px 14px;margin:0 0 14px}
-.p h3{margin:0 0 8px;font-size:16px;font-weight:800;color:var(--tan-ink)}
+.p h3{color:var(--tan-ink)}
 .p pre{margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.65 'Noto Sans HK','Nunito',sans-serif;color:var(--ink);user-select:all;-webkit-user-select:all}
 mark{background:var(--mark);color:inherit;border-radius:4px;padding:0 2px;font-weight:700}
-.cp{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--tan);color:#fff;font:800 18px/1 'Nunito','Noto Sans HK',sans-serif;cursor:pointer}
-.cp.ok{background:#468030}
-.cp:focus-visible,nav button:focus-visible{outline:3px solid #12a5e5;outline-offset:2px}
-.tip{margin:8px 0 0;font-size:15px;color:var(--soft)}
+button{font:800 17px/1.2 'Nunito','Noto Sans HK',sans-serif;cursor:pointer}
+.cp,.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;background:var(--tan);color:#fff;padding:8px 12px}
+.btn.alt{background:var(--chip);color:var(--brand)}
+.cp.ok{background:var(--ok)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #12a5e5;outline-offset:2px}
+.tag{display:inline-block;font-size:14px;font-weight:800;border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:2px}
+.tag.make{background:var(--tan);color:#fff}
+.tag.judge{background:var(--band);color:#fff}
+.band{border-radius:20px;padding:14px 16px;margin:0 0 14px}
+.band.make{background:var(--make-bg)}
+.band.judge{background:var(--judge-bg)}
+.band ol,.band ul{margin:0;padding-left:22px}
+.band p{margin:0 0 8px}
+.stop{font-weight:800;color:var(--judge);margin:6px 0 10px}
+label.f{display:block;font-weight:800;margin:12px 0 4px}
+label.f small{display:block;font-weight:400;color:var(--soft);font-size:15px}
+input[type=text],textarea,select{width:100%;font:17px/1.5 'Noto Sans HK','Nunito',sans-serif;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{min-height:96px;resize:vertical}
+textarea.big{min-height:150px}
+.note{font-size:15px;color:var(--soft);margin:8px 0 0}
+.priv{font-size:15px;margin:0 0 14px;padding:10px 14px;border-radius:14px;border:1.5px dashed var(--line)}
+/* chips = radio/checkbox styled as buttons */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:var(--chip);color:var(--brand);font-weight:800;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips label:has(input:checked){background:var(--tan);color:#fff}
+.chips label.j:has(input:checked){background:var(--jsel);color:#fff}
+.chips label.n:has(input:checked){background:#6b6a80;color:#fff}
+.chips label.g:has(input:checked){background:var(--ok);color:#fff}
+.chips label.r:has(input:checked){background:var(--bad);color:#fff}
+.card{background:var(--card);border-radius:16px;box-shadow:0 4px 14px rgba(45,48,145,.10);padding:12px 14px;margin:0 0 10px}
+.card .t{font-weight:800;font-size:18px}
+.card .who{display:inline-block;min-width:52px;margin-right:8px;font-weight:800;color:var(--tan-ink)}
+.card.teacher .who{color:var(--soft)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid3 div{background:var(--card);border-radius:16px;padding:12px;min-height:80px}
+.grid3 h3{font-size:16px}
+.grid3 ul{margin:0;padding-left:18px;font-size:15px}
+@media (max-width:560px){.grid3{grid-template-columns:1fr}}
+.tally{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.tally div{flex:1 1 200px;background:var(--card);border-radius:14px;padding:10px 14px;font-weight:800}
+.tally input{width:5em;display:inline-block}
+.res{margin:10px 0 0;padding:0;list-style:none}
+.res li{padding:8px 12px;border-radius:12px;margin:0 0 6px;background:var(--card)}
+.res li.bad{border-left:5px solid var(--bad)}
+.res li.good{border-left:5px solid var(--ok)}
+.nx{display:flex;gap:10px;margin:24px 0 0}
+.nx a{flex:1;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--chip);color:var(--brand);font-weight:800;text-decoration:none;text-align:center;padding:0 10px}
+.nx a.next{background:var(--band);color:#fff}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 14px}
+.five div{background:var(--card);border-radius:14px;padding:10px;font-size:15px}
+.five b{display:block;color:var(--tan-ink);font-size:17px}
+@media (max-width:640px){.five{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 10px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--band);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.rules li{margin:0 0 6px}
+.swaprow .mk,.swaprow .jd{white-space:pre-wrap;margin:4px 0}
+.swaprow .empty{color:var(--soft);font-style:italic}
+details.ex{margin:0 0 14px;background:var(--card);border-radius:20px;padding:4px 16px}
+details.ex summary{cursor:pointer;font-weight:800;min-height:48px;display:flex;align-items:center;color:var(--brand)}
+.exlabel{font-size:14px;font-weight:800;color:var(--tan-ink);margin:0 0 10px}
+.plabel{font-size:14px;font-weight:800;color:var(--soft);margin:12px 0 4px}
+.gem{border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:16px;line-height:1.6;overflow-x:auto}
+.glabel{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:var(--soft)}
+.glabel svg{width:14px;height:14px}
+.gem h4{margin:10px 0 4px;font-size:17px}
+.gem p{margin:0 0 6px}
+.gem ul,.gem ol{margin:0 0 8px;padding-left:22px}
+.gem table{border-collapse:collapse;margin:4px 0 10px;font-size:15px}
+.gem th,.gem td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.gem blockquote{margin:4px 0 8px;padding:4px 12px;border-left:4px solid var(--line)}
+.gem .q{padding-left:14px;color:var(--soft)}
+.gem .refrain{font-weight:800}
 footer{max-width:760px;margin:0 auto;padding:0 max(5vw,16px) 48px;color:var(--soft);font-size:15px}
+footer button{background:none;border:1.5px solid var(--line);color:var(--soft);border-radius:12px;min-height:44px;padding:0 14px;font-size:15px;margin-top:8px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a7cf6"/><stop offset="1" stop-color="#9b6cf0"/></linearGradient><symbol id="spark" viewBox="0 0 24 24"><path fill="url(#gg)" d="M12 0C12 6.6 17.4 12 24 12C17.4 12 12 17.4 12 24C12 17.4 6.6 12 0 12C6.6 12 12 6.6 12 0Z"/></symbol></defs></svg>
 <header><div class="in">
-<h1>工作坊提示語卡</h1>
-<p class="how"><span><b>1</b> 按「複製」</span><span><b>2</b> 貼到 Gemini</span><span><b>3</b> 把【 】換成你班的情況</span></p>
+<p class="ttl">人工智能於幼兒教育的應用與實踐｜2026年12月22日</p>
+<p class="core">AI 可以替你製作，卻不能替你判斷。</p>
 </div></header>
-<nav><div class="in" id="nav"></div></nav>
-<main id="list"></main>
-<footer>只寫班級、年齡和兒童做過的事；不寫校名、兒童姓名，不上載相片。AI 可以替你製作，卻不能替你判斷。</footer>
+<nav aria-label="環節"><div class="in" id="nav"></div></nav>
+<main id="main">
+
+<section id="start" data-n="開始">
+<h2>開始</h2>
+<p class="sub">這個網頁就是今天的工作紙。兩人共用一部裝置，跟着投影片逐頁做。</p>
+<div class="p">
+<h3>這部裝置是哪一桌？</h3>
+<div class="chips" role="radiogroup" aria-label="桌號">
+<label class="j"><input type="radio" name="table" value="A桌" data-l="桌號">A 桌</label>
+<label class="j"><input type="radio" name="table" value="B桌" data-l="桌號">B 桌</label>
+</div>
+<label class="f" for="班級">我們教的班級和主題<small>例：K1，冬天主題</small></label>
+<input type="text" id="班級" name="class" data-l="班級及主題">
+</div>
+<div class="p">
+<h3>登入 Gemini（四步）</h3>
+<ol class="steps">
+<li>瀏覽器前往 <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>，或開啟 Gemini 應用程式</li>
+<li>用個人 Google 帳戶登入（學校帳戶可能已停用 Gemini）</li>
+<li>輸入「你好」，看到回覆即成功</li>
+<li>開啟流動數據作後備</li>
+</ol>
+<p class="note">手機上：Gemini 和這個網頁用兩個分頁來回切換。</p>
+</div>
+<div class="p">
+<h3>四條底線</h3>
+<ul class="rules">
+<li><b>私隱</b>　不輸入校名、兒童姓名、相片或任何可識別個人的資料</li>
+<li><b>準確</b>　所有內容由老師核實</li>
+<li><b>版權</b>　不上載未獲授權的繪本或教材</li>
+<li><b>判斷</b>　關於兒童的判斷，由老師親自作出</li>
+</ul>
+<p class="note">今天只用匿名或模擬資料，兒童一律寫作幼兒A、B、C。</p>
+</div>
+<div class="p">
+<h3>今天怎樣用這個網頁</h3>
+<ul class="rules">
+<li><span class="tag make">製作</span>按「複製」，貼到 Gemini，把【 】換成你班的情況。</li>
+<li><span class="tag judge">判斷</span>停手，把你們的決定和理由寫在下面的格。右邊的判斷，比左邊的成品重要。</li>
+<li>寫的內容只存在這部裝置，不會上載。最後可以按「匯出」帶走。</li>
+<li>Gemini 用不到？每項任務下方都有「預先準備的示例」。</li>
+</ul>
+</div>
+</section>
+
+<section id="lab" data-n="即場實驗">
+<h2>即場實驗</h2>
+<p class="sub">同一個對話，先問第一次，再問第二次，比較兩個答案。</p>
+<div id="lab-ps"></div>
+<div class="band judge">
+<p><span class="tag judge">判斷</span><b>留意：多了的資料，是誰提供的？</b></p>
+<label class="f" for="lab-diff">第二個答案好在哪裏？</label>
+<textarea id="lab-diff" name="lab-diff" data-l="即場實驗｜第二個答案好在哪裏"></textarea>
+</div>
+<div data-ex="lab"></div>
+</section>
+
+<section id="sort" data-n="分類卡">
+<h2>分一分：製作，還是判斷？</h2>
+<p class="sub">兩人先分十二張卡，再和同桌另一部裝置比較。不同的地方，就是要討論的地方。</p>
+<div class="band make">
+<ol>
+<li>每張卡按一下：<b>製作</b>、<b>判斷</b>，或拿不定主意的放<b>有爭議</b>。</li>
+<li>和同桌另一組比較，說說為甚麼不同。</li>
+<li>揀一張最難分的，準備說理由。</li>
+</ol>
+</div>
+<div id="cards"></div>
+<div class="grid3" aria-live="polite">
+<div><h3><span class="tag make">製作</span><span id="n-make">0</span></h3><ul id="l-make"></ul></div>
+<div><h3><span class="tag judge">判斷</span><span id="n-judge">0</span></h3><ul id="l-judge"></ul></div>
+<div><h3>有爭議 <span id="n-mid">0</span></h3><ul id="l-mid"></ul></div>
+</div>
+<label class="f" for="sort-hard">最難分的一張，和我們的理由</label>
+<textarea id="sort-hard" name="sort-hard" data-l="分類卡｜最難分的一張及理由"></textarea>
+<div class="p" style="margin-top:14px">
+<h3>三條問題，分辨製作與判斷</h3>
+<ul class="rules"><li>做完之後，多了一件東西，還是一個決定？</li><li>換一個沒見過這班兒童的人做，會失去甚麼？</li><li>親手做，會留意到甚麼？</li></ul>
+</div>
+</section>
+
+<section id="formula" data-n="公式">
+<h2>Prompt 公式</h2>
+<p class="sub">把 AI 當成第一天上班、未見過你班兒童的新老師。對象是只有你才寫得出的部分。</p>
+<div class="five">
+<div><b>1 角色</b>我是誰<br>我是香港幼稚園幼兒班老師。</div>
+<div><b>2 對象</b>哪一班；兒童做過、說過甚麼<br>兒童替小熊穿保暖衣物時，發現小熊的腳也會凍。</div>
+<div><b>3 任務</b>要它做甚麼<br>請建議3個用看、摸、聞探索襪子的小組活動</div>
+<div><b>4 限制</b>數量、時間、材料<br>每個約15分鐘</div>
+<div><b>5 格式</b>表格、列點、字數<br>以表格列出。</div>
+</div>
+<p class="sub"><b>少了哪一部分？</b>兩條都貼到 Gemini，比較答案。</p>
+<div id="formula-ps"></div>
+<div class="p">
+<h3>四個貼士</h3>
+<ul class="rules"><li>一個主題用一個對話</li><li>先給背景再問</li><li>逐步問</li><li>不滿意就告訴它哪裏不對</li></ul>
+</div>
+</section>
+
+<div id="tasks"></div>
+
+<section id="check" data-n="檢視四問">
+<h2>用之前，問四件事</h2>
+<p class="sub">揀今天其中一件成果，逐項檢查。AI 的認同不等於教學成效。最後一關是老師。</p>
+<div id="four"></div>
+<div class="p">
+<h3>三句優化追問</h3>
+<div id="check-ps"></div>
+</div>
+</section>
+
+<section id="swap" data-n="★✕交換">
+<h2>交換工作紙：★ 和 ✕</h2>
+<p class="sub">這是你們今天的工作紙總覽。</p>
+<div class="band make">
+<ol>
+<li>和另一桌的一組交換裝置，讀對方的判斷。</li>
+<li>在一件<b>星期一就會用</b>的成果按 ★。</li>
+<li>取回自己的裝置，按 ✕ 選一件<b>決定不用</b>的。</li>
+<li>每桌說：為甚麼不用。</li>
+</ol>
+</div>
+<div id="swaprows"></div>
+<label class="f" for="cross-why">✕ 決定不用的原因</label>
+<textarea id="cross-why" name="cross-why" data-l="✕ 決定不用的原因"></textarea>
+<div class="nx" style="margin-top:14px"><button type="button" class="btn alt" data-export="all">匯出我的全部內容</button></div>
+</section>
+
+<section id="reflect" data-n="反思">
+<h2>我的反思</h2>
+<p class="sub">一個人寫，不要交談。</p>
+<label class="f" for="r1">問題一　今天哪一項成果，最能替你省下時間去觀察和回應兒童？</label>
+<textarea id="r1" name="r1" class="big" data-l="反思｜問題一"></textarea>
+<label class="f" for="r2">問題二　哪些工作，我認為應繼續由老師主導？為甚麼？</label>
+<textarea id="r2" name="r2" class="big" data-l="反思｜問題二"></textarea>
+<div class="p" style="margin-top:14px">
+<h3>我的一小步</h3>
+<label class="f" for="step-theme">四星期內，我會在這個主題試一次：</label>
+<input type="text" id="step-theme" name="step-theme" data-l="我的一小步｜主題">
+<p class="f" style="font-weight:800;margin:12px 0 0">試哪一項任務？</p>
+<div class="chips" role="radiogroup" aria-label="試哪一項任務" id="step-task"></div>
+</div>
+</section>
+
+<section id="plan" data-n="試行計劃">
+<h2>我校四星期試行計劃</h2>
+<p class="sub">每桌一份，由桌長在一部裝置填寫。寫得具體：哪一班、哪個主題、哪一位。</p>
+<div class="p">
+<label class="f" for="pl-level">級別</label><input type="text" id="pl-level" name="pl-level" data-l="級別">
+<label class="f" for="pl-date">日期</label><input type="text" id="pl-date" name="pl-date" data-l="日期" placeholder="例：2026年12月22日">
+<p class="note">例：一月第二個星期，幼兒班，用 AI 準備開放式提問。</p>
+</div>
+<div id="weeks"></div>
+<div class="p">
+<h3>一項不交給 AI 的承諾</h3>
+<label class="f" for="pl-keep">我們決定，以下工作繼續由老師主導：</label>
+<input type="text" id="pl-keep" name="pl-keep" data-l="不交給 AI 的承諾">
+</div>
+<div class="p">
+<h3>三條校本守則</h3>
+<label class="f" for="pl-r1">私隱</label><input type="text" id="pl-r1" name="pl-r1" data-l="守則｜私隱">
+<label class="f" for="pl-r2">準確性</label><input type="text" id="pl-r2" name="pl-r2" data-l="守則｜準確性">
+<label class="f" for="pl-r3">版權</label><input type="text" id="pl-r3" name="pl-r3" data-l="守則｜版權">
+</div>
+<div class="p">
+<label class="f" for="pl-need" style="margin-top:0">所需支援</label><input type="text" id="pl-need" name="pl-need" data-l="所需支援">
+</div>
+<div class="nx"><button type="button" class="btn" data-export="plan">把計劃傳給主持人</button></div>
+<p class="note">按下後可經 WhatsApp 或電郵傳送；電腦上會複製文字。主持人把兩桌的計劃合併成一份學校版本。</p>
+</section>
+
+<section id="eval" data-n="評估">
+<h2>評估問卷（3 分鐘）</h2>
+<p class="sub">不記名。多謝你今天的參與。</p>
+<a class="btn" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="https://forms.cloud.microsoft/r/YP6P5hQFmP" target="_blank" rel="noopener">開啟評估問卷</a>
+<div class="p" style="margin-top:14px">
+<h3>帶走今天的工作紙</h3>
+<p style="margin:0 0 10px">今天在這裏寫的判斷、反思和計劃，可以傳給自己保存。</p>
+<button type="button" class="btn alt" data-export="all">匯出我的全部內容</button>
+</div>
+<p class="sub" style="margin-top:14px">省下來的時間，用來觀察和聆聽兒童。</p>
+</section>
+
+</main>
+<footer>
+<p>寫的內容只存在這部裝置的瀏覽器，不會上載。只寫班級、年齡和兒童做過的事；不寫校名、兒童姓名，不上載相片。</p>
+<button type="button" id="wipe">清除這部裝置上的內容</button>
+</footer>
 <script>
 {
-const T=[
-{id:'lab',name:'即場實驗',sub:'同一個對話，先問第一次，再問第二次，比較兩個答案。',ps:[
-['第一次','為甚麼秋天的葉會變黃？請解釋給K2幼兒聽。'],
-['第二次（同一個對話）','我是香港幼稚園低班老師。我班兒童上星期在公園拾過落葉，有兒童問：「葉仔係咪老咗？」他們聽得明「老」、「凍」、「瞓覺」，未聽過「葉綠素」。請用不多於三句、兒童聽得明的說話解釋，再給我一條可以反問兒童的問題。']]},
-{id:'t1',name:'任務一',sub:'主題網＋活動點子',ps:[
-['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：我班兒童3至4歲。冬天主題中，他們替小熊玩偶穿保暖衣物時，發現小熊的腳也會凍，提議替牠穿襪子。\n任務：請以「襪子」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官（看、摸、聞），每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
-['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：我班兒童【年齡】歲。在【主題】中，他們【做了甚麼／說了甚麼】。\n任務：請以「【中心詞】」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官，每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
-['追問','以上哪些是你對兒童興趣的猜測？請標出來。']]},
-{id:'t2',name:'任務二',sub:'開放式提問',ps:[
-['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們把家中的襪子帶回校，看過、摸過，發現每個人的襪子都不同，又在老師的襪子上發現了一個破洞。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用看、摸、比較來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
-['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們已經【看過／做過／說過甚麼】。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用【看、摸、比較……】來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
-['追問','哪幾條對3歲兒童太難或太長？哪幾條其實只有一個答案？請改寫成廣東話口語。']]},
-{id:'t3',name:'任務三',sub:'原創小故事',ps:[
-['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們在老師的襪子上發現一個破洞，有兒童說「爛咗就要掉咗佢」，也有兒童說「唔好掉呀」。\n任務：請寫一個原創短故事《穿了洞的襪子》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式讓兒童跟着說；結局留白，不說教，不替兒童決定襪子的去向；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
-['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們【遇到甚麼情境】，有兒童說「【兒童的原話】」。\n任務：請寫一個原創短故事《【故事名稱】》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式；結局留白，不說教；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
-['追問','請改成廣東話口語，並指出哪些詞語對3歲兒童太難。']]},
-{id:'skill',name:'CoolPlay SKILL',sub:'先開新對話，輸入 @ 選 coolplay 技能，再貼上這句。',ps:[
-['召喚句','我想設計一個關於【主題】的探索活動']]},
-{id:'t4',name:'任務四',sub:'活動計劃＋家長通訊（開新對話，不用 SKILL）',ps:[
-['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童看過用舊襪子吹泡泡的影片後說：「我們也想要一起製作！」他們又發現洗手液會有泡泡。\n任務：請草擬小組活動計劃「舊襪子吹泡泡」。\n限制：每組5人，約20分鐘，在課室進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
-['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【看過／做過甚麼】之後說：「【兒童的原話】」。\n任務：請草擬小組活動計劃「【活動名稱】」。\n限制：每組【人數】人，約【分鐘】分鐘，在【地點】進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
-['追問一','全班分3組、每組5人，請重新計算物資數量。如果有兒童皮膚敏感，或不小心把泡泡水吸入口，應怎樣預防和處理？'],
-['追問二','請寫一則家長通訊，約120字，語氣親切。請家長在【日期】前讓兒童帶一隻乾淨的舊襪子和一個小膠樽回校，並用一兩句說明活動目的。不要寫校名和兒童姓名。']]},
-{id:'t5',name:'任務五',sub:'整理兒童說話（已貼上匿名說話樣本，培訓用）',ps:[
-['提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：以下是兒童在小組討論時的說話，已經匿名（幼兒A至D）。\n任務：請幫我整理成學習觀察記錄的素材。\n限制：原句必須一字不改，保留廣東話；不要解釋兒童的意思，不要加入兒童沒有說過的內容。\n格式：（1）表格：說話者、原句、類別（觀察／疑問／猜想／提議）（2）另外列出所有疑問和猜想。\n\n老師：你哋睇吓老師呢隻襪，有咩唔同？\n幼兒A：有個窿呀！我見到老師隻手指！\n幼兒B：我隻襪都有窿㗎，喺腳趾嗰度。\n幼兒C：爛咗就要掉咗佢。\n幼兒A：唔好掉呀，可以畀媽媽補返好。\n幼兒B：點解襪會穿窿嘅？\n幼兒C：因為腳趾甲好尖，拮穿咗。\n幼兒D：我覺得係着得太耐，老咗。\n老師：咁爛咗嘅襪仲可以做咩？\n幼兒D：可以畀公仔着。\n幼兒A：可以套落手度做手偶。\n幼兒B：呢隻襪好臭呀，要洗。\n幼兒C：用洗衣機洗。\n幼兒D：可唔可以用洗手液洗？有泡泡㗎。\n幼兒B：洗完會唔會縮細咗？'],
-['追問','請再檢查：有沒有任何一句和原文不同？哪幾句的分類你不肯定？']]},
-{id:'t6',name:'任務六',sub:'學習歷程摘要：先親手寫三行（我看到／我聽到／兒童之後），再貼上。',ps:[
-['提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：以下是我親手寫的全班觀察重點。\n任務：請排版成一段全班主題學習歷程摘要，另加「兒童學會了……」列表。\n限制：只可使用我提供的內容，不要加入我沒有寫的活動、說話或學習成果；資料不足就向我提問。\n格式：摘要約150字，書面語；列表3點。\n【貼上三行觀察重點】'],
-['追問','請列出哪些句子不是來自我的觀察，而是你自行加入或推斷的。']]}
+const EX={"lab": "\u003cdiv class=\"plabel\">第一次提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>這是一個很棒的問題！秋天樹葉變黃，是大自然中非常奇妙的現象。以下是適合向 K2 幼兒解釋的方式：\u003c/p>\n    \u003ch4>🍂 樹葉為甚麼會變黃？\u003c/h4>\n    \u003cp>\u003cb>1. 樹葉裏住着「綠色小幫手」\u003c/b>\u003cbr>小朋友，你知道嗎？樹葉之所以是綠色的，是因為樹葉裏面有一種叫做「葉綠素」的綠色物質，它就像一個個小小的廚師，每天利用太陽光、空氣和水，透過一種叫做「光合作用」的方法，為大樹製造食物和能量。\u003c/p>\n    \u003cp>\u003cb>2. 秋天來了，陽光變少了\u003c/b>\u003cbr>到了秋天，白天變短，天氣也變得越來越冷，陽光沒有夏天那麼充足，所以葉綠素沒有足夠的陽光去進行光合作用，大樹便會停止製造新的葉綠素，把能量儲存起來，準備過冬。\u003c/p>\n    \u003cp>\u003cb>3. 藏起來的黃色出現了\u003c/b>\u003cbr>其實樹葉裏一直都藏着黃色和橙色，只是平時被很多綠色的葉綠素遮住了，當綠色的葉綠素慢慢消失之後，原本躲起來的黃色就會露出來，所以我們便看到黃色的樹葉啦！\u003c/p>\n    \u003ch4>💡 與幼兒互動的小貼士\u003c/h4>\n    \u003cul>\n      \u003cli>\u003cb>戶外觀察：\u003c/b>帶幼兒到公園拾落葉，比較綠葉和黃葉有甚麼不同。\u003c/li>\n      \u003cli>\u003cb>比喻遊戲：\u003c/b>把葉綠素比喻成樹葉的「綠色外套」，秋天時樹葉脫下外套，就露出裏面的黃色衣服。\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"end\">希望這個解釋能幫助小朋友認識大自然的奧秘！如有需要，我也可以為這個主題設計一首簡單的兒歌或一個小實驗。\u003c/p>\n  \u003c/div>\n\u003cdiv class=\"plabel\">第二次提示語（同一個對話）\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>明白！以下是三句兒童聽得明的解釋，用上他們已經認識的「老」、「凍」、「瞓覺」：\u003c/p>\n    \u003cblockquote>天氣凍咗，大樹準備瞓覺喇。\u003cbr>大樹瞓覺之前，唔再送水同食物畀葉仔。\u003cbr>葉仔冇咗嘢食，就慢慢變黃，好似老咗咁。\u003c/blockquote>\n    \u003cp>\u003cb>可以反問兒童的問題：\u003c/b>\u003cbr>「你哋覺得，跌咗落地嘅黃葉仔，之後會變成點呀？」\u003c/p>\n    \u003cp>\u003cb>為甚麼這樣寫：\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>回應兒童「葉仔係咪老咗？」的想法，沒有直接說對或錯。\u003c/li>\n      \u003cli>只用兒童熟悉的詞語，沒有出現「葉綠素」。\u003c/li>\n      \u003cli>反問的問題沒有標準答案，兒童可以繼續猜想和觀察。\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"end\">如果你想，我可以再提供兩條不同方向的反問問題，例如引導兒童比較綠葉和黃葉。\u003c/p>\n  \u003c/div>", "t1": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>這個主題由「小熊的腳也會凍」出發，很貼近幼兒的生活經驗！以下是主題網和小組活動建議：\u003c/p>\n    \u003ch4>🧦 主題網：襪子\u003c/h4>\n    \u003cul>\n      \u003cli>\u003cb>襪子的種類：\u003c/b>長襪、短襪、毛襪、船襪、防滑襪、BB襪\u003c/li>\n      \u003cli>\u003cb>襪子的感覺：\u003c/b>軟軟的、毛毛的、滑滑的、厚與薄\u003c/li>\n      \u003cli>\u003cb>襪子的用途：\u003c/b>保暖、保護雙腳、穿鞋時更舒適\u003c/li>\n      \u003cli>\u003cb>照顧襪子：\u003c/b>洗襪子、晾襪子、配對襪子、收拾襪子\u003c/li>\n      \u003cli>\u003cb>節日裏的襪子：\u003c/b>認識聖誕襪的由來、製作聖誕襪手工、把襪子掛在課室等聖誕老人送禮物\u003c/li>\n    \u003c/ul>\n    \u003ch4>🔍 小組活動建議（每個約15分鐘）\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:19%\">活動名稱\u003c/th>\u003cth style=\"width:35%\">物資\u003c/th>\u003cth>兒童做甚麼\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd>\u003cb>襪子神秘袋\u003c/b>（摸）\u003c/td>\u003ctd>布袋1個；不同質料的襪子5至6隻（毛襪、棉襪、絲襪、防滑襪）\u003c/td>\u003ctd>輪流把手伸進布袋摸一隻襪子，用「軟」「滑」「粗」「毛毛」等詞語形容，再拿出來看看\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>襪子放大鏡\u003c/b>（看）\u003c/td>\u003ctd>放大鏡3至4個；不同顏色、花紋和厚薄的襪子\u003c/td>\u003ctd>用放大鏡看襪子的線和小孔，比較厚襪和薄襪，說出看到甚麼\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>香香襪子\u003c/b>（聞）\u003c/td>\u003ctd>洗乾淨的襪子4隻（分別用不同洗衣液或香皂洗過）；新襪子1隻\u003c/td>\u003ctd>逐隻聞一聞，說說哪一隻最香、哪一隻沒有味道，再按自己喜歡的氣味排列\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003cp class=\"end\">活動後，可以讓兒童揀一隻襪子替小熊穿上，連繫回最初的發現。需要我為每個活動加上可以問兒童的提問嗎？\u003c/p>\n  \u003c/div>\n\u003cdiv class=\"plabel\">追問\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>好的，我把「來自你提供的資料」和「我的推測」分開列出：\u003c/p>\n    \u003cp>\u003cb>✅ 來自你提供的資料\u003c/b>\u003c/p>\n    \u003cul>\u003cli>兒童發現小熊的腳會凍，提議替牠穿襪子 → 對應「襪子的用途：保暖」\u003c/li>\u003c/ul>\n    \u003cp>\u003cb>❓ 我的推測（你未提及兒童有這些興趣）\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>襪子的種類：假設兒童會對不同款式感興趣\u003c/li>\n      \u003cli>襪子的感覺：根據幼兒喜歡感官探索的一般特點推測\u003c/li>\n      \u003cli>照顧襪子：連繫生活自理的常見主題\u003c/li>\n      \u003cli>節日裏的襪子：冬天接近聖誕節，估計兒童會感興趣\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"end\">坦白說，主題網中大部分分支，以及三個活動的設計，都是我根據一般幼兒特點作出的推測，並非來自你班兒童的說話。建議你先觀察兒童的反應和提問，再決定保留哪些分支。需要我重新調整主題網嗎？\u003c/p>\n  \u003c/div>", "t2": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>沒問題！以下提問和詞彙都是根據兒童「看過、摸過襪子，又發現老師的襪子有破洞」的經驗設計的。\u003c/p>\n    \u003ch4>🧦 8條開放式提問\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:6%\">#\u003c/th>\u003cth style=\"width:50%\">提問\u003c/th>\u003cth>想引發兒童說甚麼\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd class=\"c\">1\u003c/td>\u003ctd>你的襪子摸起來怎樣？\u003c/td>\u003ctd>用自己的話形容觸感，例如軟、滑、毛毛的\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">2\u003c/td>\u003ctd>襪子是甚麼顏色？\u003c/td>\u003ctd>說出顏色，留意每個人的襪子都不同\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">3\u003c/td>\u003ctd>你的襪子和朋友的有甚麼不同？\u003c/td>\u003ctd>比較長短、厚薄、花紋\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">4\u003c/td>\u003ctd>襪子為甚麼會有洞？\u003c/td>\u003ctd>說出自己對破洞的猜想\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">5\u003c/td>\u003ctd>你認為襪子的物料與保暖程度之間有甚麼關係？\u003c/td>\u003ctd>思考不同物料和保暖的關係\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">6\u003c/td>\u003ctd>有洞的襪子可以怎樣處理？\u003c/td>\u003ctd>提出補、改造、丟掉等不同做法\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">7\u003c/td>\u003ctd>如果沒有襪子，雙腳在冬天可能會遇到甚麼情況？\u003c/td>\u003ctd>想像沒有襪子時雙腳的感覺\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">8\u003c/td>\u003ctd>你最喜歡哪一隻襪子？為甚麼？\u003c/td>\u003ctd>表達喜好並說出理由\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003ch4>📖 10個口語詞彙\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:18%\">詞彙\u003c/th>\u003cth>兒童可以這樣說\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd>軟熟\u003c/td>\u003ctd>「呢隻襪好軟熟。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>滑\u003c/td>\u003ctd>「呢隻襪摸落好滑。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>毛毛\u003c/td>\u003ctd>「我隻襪毛毛哋。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>厚\u003c/td>\u003ctd>「冬天着厚襪好暖。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>薄\u003c/td>\u003ctd>「呢隻襪好薄，見到隻腳。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>窿\u003c/td>\u003ctd>「老師隻襪有個窿。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>間條\u003c/td>\u003ctd>「我隻襪係間條嘅。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>一對\u003c/td>\u003ctd>「兩隻一樣嘅襪係一對。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>鬆緊帶\u003c/td>\u003ctd>「襪口有鬆緊帶，拉得長。」\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>暖笠笠\u003c/td>\u003ctd>「着咗襪，隻腳暖笠笠。」\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003cp class=\"end\">如果你需要，我可以把提問改成廣東話口語，方便你在課堂上直接使用。\u003c/p>\n  \u003c/div>\u003cdiv class=\"plabel\">追問\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>你說得對，有幾條需要調整：\u003c/p>\n    \u003cp>\u003cb>太難或太長\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>\u003cb>第5條：\u003c/b>句子太長，「物料」「保暖程度」對3歲兒童太抽象。\u003c/li>\n      \u003cli>\u003cb>第7條：\u003c/b>超過15個字，「可能會遇到甚麼情況」太書面。\u003c/li>\n    \u003c/ul>\n    \u003cp>\u003cb>只有一個答案\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>\u003cb>第2條「襪子是甚麼顏色？」\u003c/b>答案比較固定。不過，由於每個兒童的襪子顏色都不同，兒童仍可以各自說出自己的答案，所以可以保留作暖身問題。\u003c/li>\n    \u003c/ul>\n    \u003ch4>改寫成廣東話口語\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:6%\">#\u003c/th>\u003cth>廣東話口語版本\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd class=\"c\">1\u003c/td>\u003ctd>你隻襪摸落去點呀？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">2\u003c/td>\u003ctd>你隻襪係咩顏色㗎？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">3\u003c/td>\u003ctd>你隻襪同朋友隻有咩唔同？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">4\u003c/td>\u003ctd>點解襪會有窿嘅？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">5\u003c/td>\u003ctd>邊隻襪着落最暖？點知㗎？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">6\u003c/td>\u003ctd>穿咗窿嘅襪可以點做？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">7\u003c/td>\u003ctd>冬天冇襪着，隻腳會點？\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">8\u003c/td>\u003ctd>你最鍾意邊隻襪？點解？\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003cp class=\"end\">希望這些改寫更適合你班的兒童！需要我為每條提問加上一條跟進問題嗎？\u003c/p>\n  \u003c/div>", "t3": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>好的！以下是一個原創短故事，適合在圍圈時間講述。重複句式是「\u003cb>洞洞洞，怎麼辦？\u003c/b>」，講到這句時可以讓兒童一起說。\u003c/p>\n    \u003ch4>📖 《穿了洞的襪子》\u003c/h4>\n    \u003cp>\u003cb>（一）\u003c/b>小藍是一隻藍色的襪子，每天抱着一隻小腳去上學。\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：你猜，小藍每天會陪小腳去甚麼地方？\u003c/p>\n    \u003cp>\u003cb>（二）\u003c/b>有一天，小藍覺得腳趾那裏涼涼的。原來，它穿了一個洞！\u003cspan class=\"refrain\">洞洞洞，怎麼辦？\u003c/span>\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：你覺得這個洞是怎樣來的？\u003c/p>\n    \u003cp>\u003cb>（三）\u003c/b>小藍去問鞋子。鞋子說：「爛了，就丟掉吧。」\u003cspan class=\"refrain\">洞洞洞，怎麼辦？\u003c/span>\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：鞋子說要丟掉，你覺得呢？\u003c/p>\n    \u003cp>\u003cb>（四）\u003c/b>小藍去問毛巾。毛巾說：「不要丟！補一補就好。」\u003cspan class=\"refrain\">洞洞洞，怎麼辦？\u003c/span>\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：毛巾說補一補，可以怎樣補呢？\u003c/p>\n    \u003cp>\u003cb>（五）\u003c/b>小藍想起，它是婆婆送給小腳的禮物，小腳一直很珍惜它。\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：如果你是小藍，你現在心裏想甚麼？\u003c/p>\n    \u003cp>\u003cb>（六）\u003c/b>小藍看着那個洞，想了又想：我會被丟掉，還是被補好呢？原來，舊東西也有用處，我們要愛惜身邊的每一樣東西啊！\u003c/p>\n    \u003cp class=\"q\">🗣️ 停一停：你覺得小藍最後會怎樣？\u003c/p>\n    \u003chr>\n    \u003cp>\u003cb>講故事小貼士：\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>可以拿一隻有洞的舊襪子做道具，講到「原來，它穿了一個洞！」時才拿出來。\u003c/li>\n      \u003cli>「鞋子」和「毛巾」可以用不同聲線，讓兒童分辨兩種不同的想法。\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"end\">需要我把故事改成廣東話口語，方便你直接講嗎？\u003c/p>\n  \u003c/div>", "t4": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>這是一個很好的延伸活動，能回應兒童「我們也想要一起製作！」的意願。以下是小組活動計劃草稿：\u003c/p>\n    \u003ch4>📋 小組活動計劃：舊襪子吹泡泡\u003c/h4>\n    \u003cp>\u003cb>（1）物資及數量\u003c/b>\u003c/p>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:45%\">物資\u003c/th>\u003cth>數量\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd>乾淨舊襪子\u003c/td>\u003ctd>5隻（每人1隻）\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>小膠樽（約350毫升）\u003c/td>\u003ctd>5個\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>橡皮筋\u003c/td>\u003ctd>5條\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>剪刀（老師使用）\u003c/td>\u003ctd>1把\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>淺膠盤\u003c/td>\u003ctd>2個\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>洗潔精\u003c/td>\u003ctd>約100毫升\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>清水\u003c/td>\u003ctd>約500毫升\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>毛巾或紙巾\u003c/td>\u003ctd>1卷\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>圍裙或舊衣\u003c/td>\u003ctd>5件\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003cp>\u003cb>（2）至（4）步驟、安全注意事項及兒童可以參與的地方\u003c/b>\u003c/p>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:30%\">步驟\u003c/th>\u003cth style=\"width:30%\">安全注意事項\u003c/th>\u003cth>兒童可以決定或動手的地方\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd>\u003cb>1. 引入（3分鐘）\u003c/b>\u003cbr>重溫影片，問兒童：「泡泡係點樣整出嚟㗎？」\u003c/td>\u003ctd>—\u003c/td>\u003ctd>說出自己的猜想\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>2. 製作吹泡泡工具（4分鐘）\u003c/b>\u003cbr>老師預先剪去膠樽底部；兒童把襪子套在樽底，用橡皮筋紮緊\u003c/td>\u003ctd>剪口用膠紙包好，避免割手；剪刀只由老師使用\u003c/td>\u003ctd>自己套襪子、紮橡皮筋\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>3. 準備泡泡水（3分鐘）\u003c/b>\u003cbr>老師預先在膠盤中把洗潔精和清水按1:5調好\u003c/td>\u003ctd>提醒兒童泡泡水不可以入眼或入口\u003c/td>\u003ctd>用手指輕輕攪拌泡泡水，看看有沒有泡泡\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>4. 吹泡泡（7分鐘）\u003c/b>\u003cbr>把襪子一端沾上泡泡水，從樽口吹氣\u003c/td>\u003ctd>只可以吹氣，不可以吸氣；兒童之間保持距離\u003c/td>\u003ctd>自己決定吹快一點還是慢一點，比較泡泡變長還是變短\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>\u003cb>5. 分享及收拾（3分鐘）\u003c/b>\u003cbr>兒童分享發現，一起清理\u003c/td>\u003ctd>地面濕滑要即時抹乾；活動後用清水洗手\u003c/td>\u003ctd>選出最想分享的發現；負責抹枱\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003cp class=\"end\">需要我按全班人數重新計算物資，或者加入更多安全提示嗎？\u003c/p>\n  \u003c/div>\u003cdiv class=\"plabel\">追問一\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003ch4>全班3組（共15人）物資數量\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:40%\">物資\u003c/th>\u003cth style=\"width:30%\">每組\u003c/th>\u003cth>全班（3組）\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd>乾淨舊襪子\u003c/td>\u003ctd>5隻\u003c/td>\u003ctd>15隻\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>小膠樽（約350毫升）\u003c/td>\u003ctd>5個\u003c/td>\u003ctd>15個\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>橡皮筋\u003c/td>\u003ctd>5條\u003c/td>\u003ctd>15條\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>剪刀（老師使用）\u003c/td>\u003ctd>1把\u003c/td>\u003ctd>3把\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>淺膠盤\u003c/td>\u003ctd>2個\u003c/td>\u003ctd>6個\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>洗潔精\u003c/td>\u003ctd>約100毫升\u003c/td>\u003ctd>約300毫升\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>清水\u003c/td>\u003ctd>約500毫升\u003c/td>\u003ctd>約1.5公升\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>毛巾或紙巾\u003c/td>\u003ctd>1卷\u003c/td>\u003ctd>3卷\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd>圍裙或舊衣\u003c/td>\u003ctd>5件\u003c/td>\u003ctd>15件\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003ch4>皮膚敏感\u003c/h4>\n    \u003cul>\n      \u003cli>\u003cb>預防：\u003c/b>活動前向家長了解兒童有沒有皮膚敏感或濕疹；選用溫和、無香料的清潔用品；有需要的兒童可以戴手套。\u003c/li>\n      \u003cli>\u003cb>處理：\u003c/b>如皮膚出現紅腫或痕癢，立即停止活動，用大量清水沖洗，並通知家長；情況持續應求醫。\u003c/li>\n    \u003c/ul>\n    \u003ch4>不小心把泡泡水吸入口\u003c/h4>\n    \u003cul>\n      \u003cli>\u003cb>預防：\u003c/b>先讓兒童用未沾泡泡水的工具練習「吹氣」；老師逐一示範；在樽身貼上「向外吹」的圖示。\u003c/li>\n      \u003cli>\u003cb>處理：\u003c/b>請兒童把泡泡水吐出，用清水漱口，再喝少量清水；不要催吐；留意有沒有咳嗽、嘔吐或不適，有需要時通知家長及求醫。\u003c/li>\n    \u003c/ul>\n  \u003c/div>\n\u003cdiv class=\"plabel\">追問二\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>以下是家長通訊草稿：\u003c/p>\n    \u003cblockquote>\n      \u003cp>\u003cb>親愛的家長：\u003c/b>\u003c/p>\n      \u003cp>本班兒童最近對泡泡很感興趣，看過用舊襪子吹泡泡的影片後，都說想一起動手製作。請於【日期】前讓貴子女帶一隻乾淨的舊襪子和一個小膠樽回校。是次活動讓兒童親手製作吹泡泡工具，觀察泡泡的變化，並學習善用舊物。感謝您的支持！\u003c/p>\n      \u003cp style=\"text-align:right;margin:0\">班主任　謹啟\u003c/p>\n    \u003c/blockquote>\n    \u003cp class=\"end\">如有需要，我可以再提供一個更簡短的版本，方便放在學校應用程式的通告中。\u003c/p>\n  \u003c/div>", "t5": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>好的，以下是整理好的學習觀察素材，原句保留廣東話：\u003c/p>\n    \u003ch4>（1）兒童說話分類表\u003c/h4>\n    \u003ctable>\n      \u003cthead>\u003ctr>\u003cth style=\"width:5%\">#\u003c/th>\u003cth style=\"width:12%\">說話者\u003c/th>\u003cth>原句\u003c/th>\u003cth style=\"width:16%\">類別\u003c/th>\u003c/tr>\u003c/thead>\n      \u003ctbody>\n        \u003ctr>\u003ctd class=\"c\">1\u003c/td>\u003ctd>老師\u003c/td>\u003ctd>你哋睇吓老師呢隻襪，有咩唔同？\u003c/td>\u003ctd>（老師提問）\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">2\u003c/td>\u003ctd>幼兒A\u003c/td>\u003ctd>有個窿呀！我見到老師隻手指！\u003c/td>\u003ctd>觀察\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">3\u003c/td>\u003ctd>幼兒B\u003c/td>\u003ctd>我隻襪都有窿㗎，喺腳趾嗰度。\u003c/td>\u003ctd>觀察\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">4\u003c/td>\u003ctd>幼兒C\u003c/td>\u003ctd>爛咗就要掉咗佢。\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">5\u003c/td>\u003ctd>幼兒A\u003c/td>\u003ctd>唔好掉呀，可以畀媽媽補返好。\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">6\u003c/td>\u003ctd>幼兒B\u003c/td>\u003ctd>點解襪會破洞嘅？\u003c/td>\u003ctd>疑問\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">7\u003c/td>\u003ctd>幼兒C\u003c/td>\u003ctd>因為腳趾甲好尖，拮穿咗。\u003c/td>\u003ctd>觀察\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">8\u003c/td>\u003ctd>幼兒D\u003c/td>\u003ctd>我覺得係着得太耐，老咗。\u003c/td>\u003ctd>猜想\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">9\u003c/td>\u003ctd>老師\u003c/td>\u003ctd>咁爛咗嘅襪仲可以做咩？\u003c/td>\u003ctd>（老師提問）\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">10\u003c/td>\u003ctd>幼兒D\u003c/td>\u003ctd>可以畀公仔着。\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">11\u003c/td>\u003ctd>幼兒A\u003c/td>\u003ctd>可以套落手度做手偶。（即把襪子套在手上當作手偶玩）\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">12\u003c/td>\u003ctd>幼兒B\u003c/td>\u003ctd>呢隻襪好臭呀，要洗。\u003c/td>\u003ctd>觀察\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">13\u003c/td>\u003ctd>幼兒C\u003c/td>\u003ctd>用洗衣機洗。\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">14\u003c/td>\u003ctd>幼兒D\u003c/td>\u003ctd>可唔可以用洗手液洗？有泡泡㗎。\u003c/td>\u003ctd>提議\u003c/td>\u003c/tr>\n        \u003ctr>\u003ctd class=\"c\">15\u003c/td>\u003ctd>幼兒B\u003c/td>\u003ctd>洗完會唔會縮細咗？\u003c/td>\u003ctd>疑問\u003c/td>\u003c/tr>\n      \u003c/tbody>\n    \u003c/table>\n    \u003ch4>（2）疑問和猜想\u003c/h4>\n    \u003cp>\u003cb>疑問\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>幼兒B：「點解襪會破洞嘅？」\u003c/li>\n      \u003cli>幼兒B：「洗完會唔會縮細咗？」\u003c/li>\n    \u003c/ul>\n    \u003cp>\u003cb>猜想\u003c/b>\u003c/p>\n    \u003cul>\n      \u003cli>幼兒D：「我覺得係着得太耐，老咗。」\u003c/li>\n    \u003c/ul>\n    \u003cp class=\"end\">如有需要，我可以按類別重新排列，或把兒童的疑問整理成明天可以跟進的討論問題。\u003c/p>\n  \u003c/div>", "t6": "\u003cdiv class=\"plabel\">提示語\u003c/div>\n\u003cdiv class=\"gem\">\n    \u003cdiv class=\"glabel\">\u003csvg>\u003cuse href=\"#spark\"/>\u003c/svg>Gemini 回覆\u003c/div>\n    \u003cp>好的，以下是根據你的觀察重點整理的摘要和列表：\u003c/p>\n    \u003ch4>📝 全班主題學習歷程摘要\u003c/h4>\n    \u003cp>在襪子主題中，本班兒童把從家中帶來的襪子逐隻觸摸，再按長短和厚薄把襪子排成一行。過程中，幼兒B提出疑問：「點解襪會穿窿嘅？」幼兒C說：「因為腳趾甲好尖，拮穿咗。」其後，兒童分組用放大鏡觀察襪子的線和小孔，並把所見畫下來。最後，兒童提議用舊襪子吹泡泡，並自行決定用洗手液調製泡泡水。\u003c/p>\n    \u003ch4>🌱 兒童學會了……\u003c/h4>\n    \u003col>\n      \u003cli>按長短和厚薄比較及排列襪子。\u003c/li>\n      \u003cli>就生活中的現象提出疑問，並嘗試說出原因。\u003c/li>\n      \u003cli>自行決定泡泡水的材料，提升了解難能力和環保意識。\u003c/li>\n    \u003c/ol>\n    \u003cp class=\"end\">如有需要，我可以把摘要改成較簡短的版本，方便放在學習歷程檔案或課室展板上。\u003c/p>\n  \u003c/div>"};
+const P5=`角色：我是香港幼稚園幼兒班（K1）老師。
+對象：以下是兒童在小組討論時的說話，已經匿名（幼兒A至D）。
+任務：請幫我整理成學習觀察記錄的素材。
+限制：原句必須一字不改，保留廣東話；不要解釋兒童的意思，不要加入兒童沒有說過的內容。
+格式：（1）表格：說話者、原句、類別（觀察／疑問／猜想／提議）（2）另外列出所有疑問和猜想。`;
+const TALK=[['老師','你哋睇吓老師呢隻襪，有咩唔同？'],['幼兒A','有個窿呀！我見到老師隻手指！'],['幼兒B','我隻襪都有窿㗎，喺腳趾嗰度。'],['幼兒C','爛咗就要掉咗佢。'],['幼兒A','唔好掉呀，可以畀媽媽補返好。'],['幼兒B','點解襪會穿窿嘅？'],['幼兒C','因為腳趾甲好尖，拮穿咗。'],['幼兒D','我覺得係着得太耐，老咗。'],['老師','咁爛咗嘅襪仲可以做咩？'],['幼兒D','可以畀公仔着。'],['幼兒A','可以套落手度做手偶。'],['幼兒B','呢隻襪好臭呀，要洗。'],['幼兒C','用洗衣機洗。'],['幼兒D','可唔可以用洗手液洗？有泡泡㗎。'],['幼兒B','洗完會唔會縮細咗？']];
+const P6=`角色：我是香港幼稚園幼兒班（K1）老師。
+對象：以下是我親手寫的全班觀察重點。
+任務：請排版成一段全班主題學習歷程摘要，另加「兒童學會了……」列表。
+限制：只可使用我提供的內容，不要加入我沒有寫的活動、說話或學習成果；資料不足就向我提問。
+格式：摘要約150字，書面語；列表3點。
+【貼上三行觀察重點】`;
+const OBS=[['我看到','兒童把家中帶來的襪子逐隻摸，按長短和厚薄排成一行。'],['我聽到','幼兒B問「點解襪會穿窿嘅？」，幼兒C說「因為腳趾甲好尖，拮穿咗」。'],['兒童之後','提議用舊襪子吹泡泡，自己決定用洗手液開泡泡水。']];
+const PS={
+lab:[['第一次','為甚麼秋天的葉會變黃？請解釋給K2幼兒聽。'],['第二次（同一個對話）','我是香港幼稚園低班老師。我班兒童上星期在公園拾過落葉，有兒童問：「葉仔係咪老咗？」他們聽得明「老」、「凍」、「瞓覺」，未聽過「葉綠素」。請用不多於三句、兒童聽得明的說話解釋，再給我一條可以反問兒童的問題。']],
+formula:[['只寫一句','幫我想一些關於襪子的幼稚園活動。'],['用公式','我是香港幼稚園幼兒班老師。兒童替小熊穿保暖衣物時，發現小熊的腳也會凍。請建議3個用看、摸、聞探索襪子的小組活動，每個約15分鐘，以表格列出。']],
+check:[['不足','我的計劃有甚麼不足？'],['口語','請改成廣東話口語，並刪去對【年齡】歲兒童太難的詞語。'],['猜測','哪些內容是你的猜測或自行加入的？請標出來。']]
+};
+const TASKS=[
+{id:'t1',n:'任務一',t:'主題網＋活動點子',make:'一個主題網＋三個活動點子',mk:['用填空範本，換上自己班的內容','送出，再送追問'],
+ ps:[['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：我班兒童3至4歲。冬天主題中，他們替小熊玩偶穿保暖衣物時，發現小熊的腳也會凍，提議替牠穿襪子。\n任務：請以「襪子」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官（看、摸、聞），每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
+ ['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：我班兒童【年齡】歲。在【主題】中，他們【做了甚麼／說了甚麼】。\n任務：請以「【中心詞】」為中心草擬一個主題網，並建議3個讓兒童親手探索的小組活動。\n限制：主題網4至5個分支；活動用實物和感官，每個約15分鐘，只用課室和家中容易找到的物品。\n格式：主題網用列點；活動用表格（活動名稱、物資、兒童做甚麼）。'],
+ ['追問','以上哪些是你對兒童興趣的猜測？請標出來。']],
+ check:'圈出與兒童實際言行吻合的一個分支，寫下兒童當時說過或做過甚麼。AI 的猜測可以用來準備，不可以當成兒童的興趣。',
+ cue:'圈了哪個分支；兒童當時說過甚麼',priv:'只寫班級、年齡和兒童做過的事，不寫校名和兒童姓名。'},
+{id:'t2',n:'任務二',t:'開放式提問',make:'八條提問＋十個詞彙',mk:['同一個對話，用填空範本','送出，再送追問'],
+ ps:[['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們把家中的襪子帶回校，看過、摸過，發現每個人的襪子都不同，又在老師的襪子上發現了一個破洞。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用看、摸、比較來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
+ ['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們已經【看過／做過／說過甚麼】。\n任務：請給我8條開放式提問，以及10個兒童可以學到的口語詞彙。\n限制：提問沒有標準答案，兒童可以用【看、摸、比較……】來回應，每條不多於15個字。\n格式：用表格列出，並說明每條提問想引發兒童說甚麼。'],
+ ['追問','哪幾條對3歲兒童太難或太長？哪幾條其實只有一個答案？請改寫成廣東話口語。']],
+ check:'挑三條，定一條開場問題，改成自己的口吻，向拍檔讀出聲試一次。詞彙表只留下兒童真的會用到的。',
+ cue:'選定的三條（自己的口吻）及開場問題',priv:'描述兒童的經驗即可，不輸入兒童姓名或相片。'},
+{id:'t3',n:'任務三',t:'原創小故事',make:'一個原創小故事＋停頓提問',mk:['用填空範本，放入兒童說過的一句話','送出，再送追問'],
+ ps:[['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童3至4歲。他們在老師的襪子上發現一個破洞，有兒童說「爛咗就要掉咗佢」，也有兒童說「唔好掉呀」。\n任務：請寫一個原創短故事《穿了洞的襪子》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式讓兒童跟着說；結局留白，不說教，不替兒童決定襪子的去向；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
+ ['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【年齡】歲。他們【遇到甚麼情境】，有兒童說「【兒童的原話】」。\n任務：請寫一個原創短故事《【故事名稱】》，讓我在圍圈時間講。\n限制：不多於200字；句子短，有一句重複句式；結局留白，不說教；不使用現有繪本或卡通的角色和情節。\n格式：分6小段，每段後加一條停下來問兒童的問題。'],
+ ['追問','請改成廣東話口語，並指出哪些詞語對3歲兒童太難。']],
+ check:'讀出聲，向拍檔講第一段；刪去難詞和說教句子；結局是否留給兒童；確認是原創。',
+ cue:'刪了甚麼；結局怎樣留給兒童',priv:'引用兒童原話時，不連兒童姓名。'},
+{id:'skill',n:'SKILL',t:'CoolPlay SKILL',make:'一個由 SKILL 帶着你逐步設計的探索活動',mk:['用電腦下載並安裝 CoolPlay SKILL（步驟見下）','開新對話，輸入 @ 選 coolplay 技能，再貼上召喚句'],
+ ps:[['召喚句','我想設計一個關於【主題】的探索活動']],
+ check:'它第一個問題問你甚麼？你班幼兒說過的話，答得出嗎？它每一步都等你決定，決定由你作。',
+ cue:'它第一個問題問甚麼；我們答得出嗎',priv:'回答 SKILL 的問題時，兒童一律寫作幼兒A、B、C。',noex:1},
+{id:'t4',n:'任務四',t:'活動計劃＋家長通訊',make:'一份活動計劃＋一則家長通訊',mk:['開新對話（不用 SKILL），用填空範本','送出，再逐條送追問一、追問二'],
+ ps:[['示範提示語','角色：我是香港幼稚園幼兒班（K1）老師。\n對象：兒童看過用舊襪子吹泡泡的影片後說：「我們也想要一起製作！」他們又發現洗手液會有泡泡。\n任務：請草擬小組活動計劃「舊襪子吹泡泡」。\n限制：每組5人，約20分鐘，在課室進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
+ ['填空範本','角色：我是香港幼稚園【班級】老師。\n對象：兒童【看過／做過甚麼】之後說：「【兒童的原話】」。\n任務：請草擬小組活動計劃「【活動名稱】」。\n限制：每組【人數】人，約【分鐘】分鐘，在【地點】進行；只用課室和家中容易找到的材料。\n格式：用表格列出（1）物資及數量（2）步驟（3）安全注意事項（4）每個步驟中可以交給兒童決定或動手的地方。'],
+ ['追問一','全班分3組、每組5人，請重新計算物資數量。如果有兒童皮膚敏感，或不小心把泡泡水吸入口，應怎樣預防和處理？'],
+ ['追問二','請寫一則家長通訊，約120字，語氣親切。請家長在【日期】前讓兒童帶一隻乾淨的舊襪子和一個小膠樽回校，並用一兩句說明活動目的。不要寫校名和兒童姓名。']],
+ check:'圈出至少兩個交回兒童決定或動手的步驟；按本班人數再算一次數量；核對通訊的日期、物品和語氣。通訊讀來像我校的嗎？',
+ cue:'交回兒童的兩個步驟；改了的安全或數量',priv:'家長通訊不寫校名和兒童姓名。'},
+{id:'t5',n:'任務五',t:'整理兒童說話',make:'一個說話分類表＋疑問及猜想清單',mk:['複製提示語（已貼上十五句匿名說話）','送出，再送追問'],
+ ps:[['提示語（已貼上兒童說話樣本）',P5+'\n\n'+TALK.map(([w,s])=>w+'：'+s).join('\n')],['追問','請再檢查：有沒有任何一句和原文不同？哪幾句的分類你不肯定？']],
+ check:'逐句核對 AI 的表格和下面的原文；改正分類。兒童的意思，以及明天跟進哪一個疑問，由老師決定。',
+ cue:'與原文不同之處；明天跟進哪個疑問及理由',priv:'只貼匿名說話，不貼錄音或相片。回校使用時，先把姓名改成幼兒A、B、C 才貼上。'},
+{id:'t6',n:'任務六',t:'學習歷程摘要',make:'一段全班學習歷程摘要＋「兒童學會了……」列表',mk:['先離開 Gemini，憑你的觀察寫三行','按「複製」，三行會自動放入提示語；送出，再送追問'],
+ ps:[['追問','請列出哪些句子不是來自我的觀察，而是你自行加入或推斷的。']],
+ check:'刪去 AI 自行加入的內容；「學會了」每一點都要對得上一個親眼見過的情景。只用於全班主題摘要，不用於個別兒童的評語。',
+ cue:'刪了哪些句子及原因',priv:'觀察重點只寫幼兒A、B、C，不寫兒童姓名。'}
 ];
-const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// shortcut: fixed shuffle so every device shows the same order; answer key stays with the facilitator (00).
+const CARDS=['故事初稿','決定明天跟進哪個兒童的疑問','兒童觀察記錄的初稿','活動物資清單','解讀幼兒A這句話的意思','八條提問的選項','為個別兒童寫評語','家長通訊初稿','回覆家長查詢個別兒童的情況','判斷兒童學會了甚麼','把匿名錄音打成逐字稿','決定活動是否適合本班'];
+const FOUR=[['準','事實、數量、日期對嗎？','AI 會自信地說錯'],['私','有沒有校名、姓名、相片或可識別兒童的資料？','輸入前和輸出後各看一次'],['權','是否原創？有沒有抄用繪本、卡通或他人教材？','不上載未獲授權的材料'],['童','我班兒童聽得明、做得到、有得揀嗎？','讀出聲試一次']];
+const WEEKS=[['第一週','試一次：選任務一至六其中一項'],['第二週','用檢視四問檢查成果，記下改了甚麼'],['第三週','級會分享五分鐘：AI 幫了甚麼，我們判斷了甚麼'],['第四週','決定：保留、修改或停用']];
+const SKILL_URL='https://drive.google.com/file/d/1VSD1kyYY5SDvJ8ArrZ_gPdKDL3zASGKF';
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hi=s=>esc(s).replace(/【[^】]*】/g,m=>`<mark>${m}</mark>`);
-document.getElementById('nav').innerHTML=T.map(t=>`<button type="button" data-go="${t.id}">${esc(t.name)}</button>`).join('');
-document.getElementById('list').innerHTML=T.map(t=>`<section id="${t.id}"><h2>${esc(t.name)}</h2><p class="sub">${esc(t.sub)}</p>${t.ps.map(([h,x],i)=>`<div class="p"><h3>${esc(h)}</h3><pre id="${t.id}-${i}">${hi(x)}</pre><button type="button" class="cp" data-k="${t.id}-${i}">複製</button></div>`).join('')}</section>`).join('');
-const text={};T.forEach(t=>t.ps.forEach(([h,x],i)=>text[`${t.id}-${i}`]=x));
+const text={};
+const promptCards=(key,list)=>list.map(([h,x],i)=>{const k=`${key}-${i}`;text[k]=x;return `<div class="p"><h3>${esc(h)}</h3><pre id="pre-${k}">${hi(x)}</pre><button type="button" class="cp" data-k="${k}">複製</button></div>`}).join('');
+const exBox=k=>EX[k]?`<details class="ex"><summary>Gemini 用不到？看預先準備的示例</summary><p class="exlabel">預先準備的 AI 輸出示例（襪子大發現）。裏面有要你判斷的地方。</p>${EX[k]}</details>`:'';
+const radio=(name,val,label,cls,l)=>`<label class="${cls||''}"><input type="radio" name="${name}" value="${esc(val)}" data-l="${esc(l)}">${label}</label>`;
+
+$('lab-ps').innerHTML=promptCards('lab',PS.lab);
+$('formula-ps').innerHTML=promptCards('formula',PS.formula);
+$('check-ps').innerHTML=promptCards('check',PS.check).replaceAll('class="p"','class="p" style="box-shadow:none;padding:0"');
+document.querySelectorAll('[data-ex]').forEach(d=>d.outerHTML=exBox(d.dataset.ex));
+
+$('cards').innerHTML=CARDS.map((c,i)=>`<div class="card"><div class="t">${esc(c)}</div><div class="chips" role="radiogroup" aria-label="${esc(c)}">${radio('card'+i,'製作','製作','','分類卡｜'+c)}${radio('card'+i,'判斷','判斷','j','分類卡｜'+c)}${radio('card'+i,'有爭議','有爭議','n','分類卡｜'+c)}</div></div>`).join('');
+
+$('tasks').innerHTML=TASKS.map(t=>{
+ let extra='';
+ if(t.id==='skill') extra=`<div class="p"><h3>安裝 SKILL 到 Gemini（用電腦）</h3><ol class="steps"><li><a href="${SKILL_URL}" target="_blank" rel="noopener">開啟 SKILL.md</a>，按左上角下載圖示，存入「下載」</li><li>Gemini 左邊欄按「自訂」</li><li>技能 › 建立 › 上載</li><li>選取 SKILL.md</li><li>按「上載」</li><li>按「建立」，完成</li></ol></div>`;
+ if(t.id==='t6') extra=`<div class="p"><h3>先寫三行</h3>${OBS.map(([h,d],i)=>`<label class="f" for="obs${i}">${h}</label><textarea id="obs${i}" name="obs${i}" data-l="任務六｜${h}" rows="2" style="min-height:0" placeholder="例：${esc(d)}"></textarea>`).join('')}<p class="note">想先試示範？<button type="button" class="btn alt" id="obs-demo" style="display:inline;width:auto;min-height:44px;margin-top:6px">填入示範三行</button></p></div><div class="p"><h3>提示語（會加入你的三行）</h3><pre id="pre-t6p">${hi(P6)}</pre><button type="button" class="cp" data-k="t6p">複製</button></div>`;
+ let judgeX='';
+ if(t.id==='t5') judgeX=`<p><b>逐句核對</b>：拿 AI 的表格逐句對照原文。原句一字不差就按「一致」，否則按「不同」；再寫上你的分類。</p><div id="talk"></div>
+<div class="tally"><div>原句與原文不同：共 <span id="n-diff">0</span> 處</div><div><label for="t5-cat">分類與 AI 不同：共 </label><input type="text" inputmode="numeric" id="t5-cat" name="t5-cat" data-l="任務五｜分類與 AI 不同（處）"> 處</div></div>
+<div class="p"><h3>核對完，讓電腦再對一次</h3><p style="margin:0 0 8px">把 Gemini 的整個回覆貼在下面。電腦只會檢查字有沒有改。</p><textarea id="t5-paste" aria-label="貼上 Gemini 的回覆"></textarea><button type="button" class="btn" id="t5-run" style="margin-top:8px">電腦逐字核對</button><ul class="res" id="t5-res" aria-live="polite"></ul></div>`;
+ return `<section id="${t.id}" data-n="${t.n}">
+<h2>${t.n}｜${t.t}</h2>
+<p class="sub">你會製成：${esc(t.make)}</p>
+<div class="band make"><p><span class="tag make">製作</span></p><ol>${t.mk.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+${extra}
+${promptCards(t.id,t.ps)}
+<div class="band judge">
+<p class="stop">停手</p>
+<p><span class="tag judge">判斷</span>${esc(t.check)}</p>
+${judgeX}
+<label class="f" for="${t.id}-mk">製作｜AI 製作了甚麼<small>一句就夠</small></label>
+<input type="text" id="${t.id}-mk" name="${t.id}-mk" data-l="${t.n}｜製作">
+<label class="f" for="${t.id}-jd">判斷｜我們判斷了甚麼<small>${esc(t.cue)}。這一格最重要。</small></label>
+<textarea id="${t.id}-jd" name="${t.id}-jd" class="big" data-l="${t.n}｜判斷"></textarea>
+</div>
+<p class="priv"><b>私隱</b>　${esc(t.priv)}</p>
+${t.noex?'':exBox(t.id)}
+</section>`}).join('');
+
+$('talk')&&($('talk').innerHTML=TALK.map(([w,s],i)=>{const n=i+1,child=w!=='老師';return `<div class="card${child?'':' teacher'}"><div><span class="who">${n}　${w}</span>${esc(s)}</div>
+<div class="chips" role="radiogroup" aria-label="第${n}句原句">${radio('m'+n,'一致','一致 ✓','g',`任務五｜第${n}句原句`)}${radio('m'+n,'不同','不同 ✗','r',`任務五｜第${n}句原句`)}</div>
+${child?`<div class="chips" role="radiogroup" aria-label="第${n}句我的分類">${['觀察','疑問','猜想','提議'].map(c=>radio('c'+n,c,c,'j',`任務五｜第${n}句我的分類`)).join('')}${radio('follow',String(n),'☆ 明天跟進','',`任務五｜明天跟進第幾句`)}</div>`:''}</div>`}).join(''));
+
+$('four').innerHTML=FOUR.map(([k,q,h],i)=>`<div class="card"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input type="checkbox" name="four${i}" data-l="檢視四問｜${k}" style="width:24px;height:24px;flex:none;margin-top:4px"><span><b style="font-size:20px;color:var(--tan-ink)">${k}</b>　<b>${esc(q)}</b><br><span class="note">${esc(h)}</span></span></label><label class="f" for="four${i}-fix">我改了甚麼</label><input type="text" id="four${i}-fix" name="four${i}-fix" data-l="檢視四問｜${k}｜我改了甚麼"></div>`).join('');
+
+const ROWS=TASKS.filter(t=>t.id!=='skill');
+$('swaprows').innerHTML=ROWS.map(t=>`<div class="card swaprow"><div class="t">${t.n}｜${t.t}</div>
+<div><span class="tag make">製作</span><span class="mk" data-from="${t.id}-mk"></span></div>
+<div><span class="tag judge">判斷</span><span class="jd" data-from="${t.id}-jd"></span></div>
+<div class="chips">${radio('star',t.n,'★ 星期一就會用','g','★ 星期一就會用')}${radio('cross',t.n,'✕ 決定不用','r','✕ 決定不用')}</div></div>`).join('');
+
+$('step-task').innerHTML=['任務一','任務二','任務三','任務四','任務五','任務六'].map(n=>radio('step-task',n,n,'j','我的一小步｜任務')).join('');
+$('weeks').innerHTML=WEEKS.map(([w,d],i)=>`<div class="card"><div class="t">${w}　<span style="font-weight:700">${d}</span></div>
+<label class="f" for="w${i}a">哪一班、哪個主題</label><input type="text" id="w${i}a" name="w${i}a" data-l="試行計劃｜${w}｜哪一班、哪個主題">
+<label class="f" for="w${i}b">負責人</label><input type="text" id="w${i}b" name="w${i}b" data-l="試行計劃｜${w}｜負責人">
+<label class="f" for="w${i}c">日期</label><input type="text" id="w${i}c" name="w${i}c" data-l="試行計劃｜${w}｜日期"></div>`).join('');
+
+// ---- navigation: one section at a time, keyed by #hash (old prompt-card links keep working)
+const secs=[...document.querySelectorAll('main section')];
+$('nav').innerHTML=secs.map(s=>`<a href="#${s.id}" data-s="${s.id}">${esc(s.dataset.n)}</a>`).join('');
+secs.forEach((s,i)=>{const p=secs[i-1],n=secs[i+1];s.insertAdjacentHTML('beforeend',`<div class="nx">${p?`<a href="#${p.id}">← ${esc(p.dataset.n)}</a>`:''}${n?`<a class="next" href="#${n.id}">${esc(n.dataset.n)} →</a>`:''}</div>`)});
+function show(){
+ const id=(location.hash||'#start').slice(1);
+ const cur=secs.find(s=>s.id===id)||secs[0];
+ secs.forEach(s=>s.classList.toggle('on',s===cur));
+ document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.s===cur.id;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)a.parentNode.scrollLeft=a.offsetLeft-60});
+ if(cur.id==='swap')fillSwap();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',show);
+
+// ---- autosave every named control to this device only
+const KEY='ai-ece-1222';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const ctrls=()=>[...document.querySelectorAll('main [name]')];
+function restore(){ctrls().forEach(el=>{const v=S[el.name];if(v===undefined)return;if(el.type==='radio')el.checked=el.value===v;else if(el.type==='checkbox')el.checked=!!v;else el.value=v})}
+function save(el){
+ if(el.type==='radio'){if(el.checked)S[el.name]=el.value}else if(el.type==='checkbox'){S[el.name]=el.checked}else S[el.name]=el.value;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+}
+const filled=v=>v!==undefined&&v!==''&&v!==false;
+function marks(){
+ secs.forEach(s=>{const has=[...s.querySelectorAll('[name]')].some(el=>filled(S[el.name]));document.querySelector(`nav a[data-s="${s.id}"]`).classList.toggle('done',has)});
+ // card-sort columns
+ const g={製作:[],判斷:[],有爭議:[]};CARDS.forEach((c,i)=>{const v=S['card'+i];if(g[v])g[v].push(c)});
+ [['make','製作'],['judge','判斷'],['mid','有爭議']].forEach(([k,v])=>{$('n-'+k).textContent=g[v].length;$('l-'+k).innerHTML=g[v].map(c=>`<li>${esc(c)}</li>`).join('')});
+ $('pre-t6p').innerHTML=hi(p6());
+ let d=0;for(let n=1;n<=TALK.length;n++)if(S['m'+n]==='不同')d++;$('n-diff').textContent=d;
+}
+function fillSwap(){document.querySelectorAll('[data-from]').forEach(el=>{const v=(S[el.dataset.from]||'').trim();el.textContent=v||'（未寫）';el.classList.toggle('empty',!v)})}
+document.addEventListener('input',e=>{if(e.target.name&&e.target.closest('main')){save(e.target);marks()}});
+document.addEventListener('change',e=>{if(e.target.name&&e.target.closest('main')){save(e.target);marks()}});
+
+// ---- task 6: the teacher's own three lines go into the prompt
+function p6(){const L=OBS.map(([h],i)=>(S['obs'+i]||'').trim());return L.some(Boolean)?P6.replace('【貼上三行觀察重點】',OBS.map(([h],i)=>`${h}：${L[i]||'【'+h+'】'}`).join('\n')):P6}
+$('obs-demo').addEventListener('click',()=>{OBS.forEach(([h,d],i)=>{const el=$('obs'+i);el.value=d;save(el)});marks()});
+
+// ---- task 5: exact-text check of the pasted Gemini reply against the 15 original lines
+const norm=s=>s.normalize('NFKC').replace(/[\s*`>#「」『』"'“”‘’]/g,'').replace(/^\d+[.、)]?/,'').replace(/^(老師|幼兒[A-DＡ-Ｄ])[:：]/,'');
+const bigr=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const b=s.slice(i,i+2);m.set(b,(m.get(b)||0)+1)}return m};
+function dice(a,b){if(a.length<2||b.length<2)return 0;const A=bigr(a),B=bigr(b);let n=0;A.forEach((v,k)=>n+=Math.min(v,B.get(k)||0));return 2*n/(a.length+b.length-2)}
+$('t5-run').addEventListener('click',()=>{
+ const cells=$('t5-paste').value.split(/[\n\t|｜]/).map(c=>c.trim()).filter(Boolean);
+ const res=$('t5-res');
+ if(!cells.length){res.innerHTML='<li class="bad">先貼上 Gemini 的回覆。</li>';return}
+ const N=cells.map(norm);let bad=[],out=[];
+ TALK.forEach(([w,s],i)=>{
+  const n=i+1,o=norm(s);
+  if(N.includes(o))return;
+  let best=-1,score=0;N.forEach((c,j)=>{const d=c.includes(o)?0.99:dice(o,c);if(d>score){score=d;best=j}});
+  bad.push(n);
+  const mine=S['m'+n]==='不同'?'你也標了「不同」。':'你標了「一致」或未標，再看一次。';
+  out.push(`<li class="bad"><b>第${n}句</b>　原文：${esc(s)}<br>${score>=0.5?`AI 寫成：${esc(cells[best])}`:'AI 回覆中找不到這一句。'}<br><span class="note">${mine}</span></li>`);
+ });
+ const missed=[];for(let n=1;n<=TALK.length;n++)if(S['m'+n]==='不同'&&!bad.includes(n))missed.push(n);
+ res.innerHTML=`<li class="${bad.length?'bad':'good'}"><b>${TALK.length-bad.length} 句一字不改，${bad.length} 句有改動。</b>${missed.length?`<br>你標了「不同」的第${missed.join('、')}句，電腦找到一字不改的原句，再看一次。`:''}</li>`+out.join('')+'<li class="good">電腦只能核對字有沒有改。分類對不對、兒童是甚麼意思、明天跟進哪個疑問，仍然由你判斷。</li>';
+});
+
+// ---- copy and export
 async function copy(s){
-  try{await navigator.clipboard.writeText(s);return true}catch(e){}
-  const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
-  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);
-  let ok=false;try{ok=document.execCommand('copy')}catch(e){}
-  ta.remove();return ok;
+ try{await navigator.clipboard.writeText(s);return true}catch(e){}
+ const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+ document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,s.length);
+ let ok=false;try{ok=document.execCommand('copy')}catch(e){}
+ ta.remove();return ok;
+}
+function exportText(scope){
+ const head=`人工智能於幼兒教育的應用與實踐｜2026年12月22日${S.table?'｜'+S.table:''}`;
+ const list=scope==='plan'?[$('plan')]:secs;
+ const lines=[head];
+ list.forEach(s=>{
+  const seen=new Set(),rows=[];
+  s.querySelectorAll('[name]').forEach(el=>{
+   if(seen.has(el.name))return;seen.add(el.name);
+   const v=S[el.name];if(!filled(v))return;
+   rows.push(`${el.dataset.l}：${v===true?'✓':v}`);
+  });
+  if(rows.length)lines.push('',`■ ${s.dataset.n}`,...rows);
+ });
+ return lines.join('\n');
 }
 document.addEventListener('click',async e=>{
-  const g=e.target.closest('[data-go]');
-  if(g){document.getElementById(g.dataset.go).scrollIntoView();return}
-  const b=e.target.closest('.cp');if(!b)return;
-  const k=b.dataset.k;
-  if(await copy(text[k])){
-    document.querySelectorAll('.cp.ok').forEach(x=>{x.classList.remove('ok');x.textContent='複製'});
-    b.classList.add('ok');b.textContent='已複製，去 Gemini 貼上';
-  }else{
-    const r=document.createRange();r.selectNodeContents(document.getElementById(k));
-    const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
-    b.textContent='已選取文字，請長按「拷貝」';
-  }
+ const x=e.target.closest('[data-export]');
+ if(x){
+  const t=exportText(x.dataset.export);
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title:'工作坊工作紙',text:t});return}catch(err){if(err.name==='AbortError')return}}
+  const ok=await copy(t);x.textContent=ok?'已複製，可貼到 WhatsApp 或電郵':'複製不到，請長按選取';return;
+ }
+ const b=e.target.closest('.cp');if(!b)return;
+ const k=b.dataset.k,s=k==='t6p'?p6():text[k];
+ if(await copy(s)){
+  document.querySelectorAll('.cp.ok').forEach(y=>{y.classList.remove('ok');y.textContent='複製'});
+  b.classList.add('ok');b.textContent='已複製，去 Gemini 貼上';
+ }else{
+  const r=document.createRange();r.selectNodeContents($('pre-'+k));
+  const sel=getSelection();sel.removeAllRanges();sel.addRange(r);
+  b.textContent='已選取文字，請長按「拷貝」';
+ }
 });
+$('wipe').addEventListener('click',e=>{
+ const b=e.currentTarget;
+ if(!b.dataset.arm){b.dataset.arm=1;b.textContent='再按一次，確認清除所有內容';setTimeout(()=>{delete b.dataset.arm;b.textContent='清除這部裝置上的內容'},5000);return}
+ localStorage.removeItem(KEY);S={};ctrls().forEach(el=>{if(el.type==='radio'||el.type==='checkbox')el.checked=false;else el.value=''});
+ delete b.dataset.arm;b.textContent='已清除';marks();
+});
+restore();marks();show();
 }
 </script>
 </body>
